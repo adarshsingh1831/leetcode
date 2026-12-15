@@ -9,52 +9,23 @@ class Solution {
         map.put('D',500);
         map.put('M',1000);
 
-        int i=0;
-        int j=i+1;
         int temp=0;
-        for (i=0,j=i+1;j<=s.length()-1;){
-            if(s.charAt(i)=='C' && s.charAt(j)=='M'){
-                temp+=900;
-                i+=2;
-                j+=2;
-            }
-            else if(s.charAt(i)=='C' && s.charAt(j)=='D'){
-                temp+=400;
-                i+=2;
-                j+=2;
-            }
-            else if(s.charAt(i)=='X' && s.charAt(j)=='C'){
-                temp+=90;
-                i+=2;
-                j+=2;
-            }
-            else if(s.charAt(i)=='X' && s.charAt(j)=='L'){
-                temp+=40;
-                i+=2;
-                j+=2;
-            }
-            else if(s.charAt(i)=='I' && s.charAt(j)=='X'){
-                temp+=9;
-                i+=2;
-                j+=2;
-            }
-            else if(s.charAt(i)=='I' && s.charAt(j)=='V'){
-                temp+=4;
-                i+=2;
-                j+=2;
+        int str=String.valueOf(s).length();
+
+        for(int i=0;i<str;i++){
+            int curr= map.get(s.charAt(i));
+
+            if(i+1<str && curr<map.get(s.charAt(i+1))){
+                temp-=curr;
             }
             else{
-                temp+=map.get(s.charAt(i));
-                i++;
-                j++;
-                
+                temp+=curr;
             }
-            
-            }
-            if(i<s.length()){
-                temp+=map.get(s.charAt(i));
+
+
         }
         return temp;
+
 
 
 
