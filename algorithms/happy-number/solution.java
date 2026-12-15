@@ -1,21 +1,15 @@
-import java.util.*;
-
 class Solution {
-    public List<String> fizzBuzz(int n) {
-        List<String> list = new ArrayList<>();
-        
-        for (int x = 1; x <= n; x++) {
-            if (x % 3 == 0 && x % 5 == 0) {
-                list.add("FizzBuzz");
-            } else if (x % 3 == 0) {
-                list.add("Fizz");
-            } else if (x % 5 == 0) {
-                list.add("Buzz");
-            } else {
-                list.add(String.valueOf(x));
-            }
+    public boolean isHappy(int n) {
+        HashSet<Integer> seen=new HashSet<>();
+        while(n!=1 && !seen.contains(n)){
+            seen.add(n);
+            int temp=0;
+            while(n>0){
+                int s=n%10;
+                temp+=s*s;
+                n/=10;
+        }n=temp;
         }
-        
-        return list;
+        return n==1;
     }
 }
