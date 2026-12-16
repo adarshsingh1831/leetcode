@@ -1,19 +1,17 @@
 class Solution {
     public boolean isPowerOfThree(int n) {
-        for (int i=0;i<n;){
-            long t = (long) Math.pow(3, i);
-            
-            if(t==n){
-                return true;
-
-            }
-            else if(t<=n){
-                i++;
+        if(n<=0){
+            return false;
+        }
+        while(n>1){
+            if(n%3==0){
+                n/=3;
             }
             else{
                 return false;
             }
+
         }
-        return false;
+        return true;
     }
 }
