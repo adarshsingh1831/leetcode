@@ -1,17 +1,15 @@
 class Solution {
     public boolean isPowerOfTwo(int n) {
-        for (int i=0;i<n;){
-            if(1L<<i==n){
-                return true;
-
-            }
-            else if(1L<<i<=n){
-                i++;
-            }
-            else{
+        
+        if(n==0 || n<0){
+            return false;
+        }
+        while(n>1){
+            if(n%2!=0){
                 return false;
             }
+            n/=2;
         }
-        return false;
+        return true;
     }
 }
