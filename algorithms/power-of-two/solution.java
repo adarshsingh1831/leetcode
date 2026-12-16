@@ -1,21 +1,17 @@
 class Solution {
-    public int findGCD(int[] nums) {
-        int max=nums[0];
-        int min=nums[0];
-        for(int i :nums){
-            if(i>max){
-                max=i;
+    public boolean isPowerOfTwo(int n) {
+        for (int i=0;i<n;){
+            if(1L<<i==n){
+                return true;
+
             }
-            if(i<min){
-                min=i;
+            else if(1L<<i<=n){
+                i++;
             }
-        }
-        int gcd=1;
-        for (int j=2;j<=min;j++){
-            if(min%j==0 && max%j==0){
-                gcd=j;
+            else{
+                return false;
             }
         }
-        return gcd;
+        return false;
     }
 }
