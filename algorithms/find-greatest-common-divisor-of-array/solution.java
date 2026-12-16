@@ -1,35 +1,21 @@
 class Solution {
-    public int romanToInt(String s) {
-        HashMap<Character,Integer> map=new HashMap<>();
-        map.put('I',1);
-        map.put('V',5);
-        map.put('X',10);
-        map.put('L',50);
-        map.put('C',100);
-        map.put('D',500);
-        map.put('M',1000);
-
-        int temp=0;
-        int str=String.valueOf(s).length();
-
-        for(int i=0;i<str;i++){
-            int curr= map.get(s.charAt(i));
-
-            if(i+1<str && curr<map.get(s.charAt(i+1))){
-                temp-=curr;
+    public int findGCD(int[] nums) {
+        int max=nums[0];
+        int min=nums[0];
+        for(int i :nums){
+            if(i>max){
+                max=i;
             }
-            else{
-                temp+=curr;
+            if(i<min){
+                min=i;
             }
-
-
         }
-        return temp;
-
-
-
-
-
-        
+        int gcd=1;
+        for (int j=2;j<=min;j++){
+            if(min%j==0 && max%j==0){
+                gcd=j;
+            }
+        }
+        return gcd;
     }
 }
