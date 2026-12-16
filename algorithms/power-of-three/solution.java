@@ -1,15 +1,19 @@
 class Solution {
-    public boolean isPowerOfTwo(int n) {
-        
-        if(n==0 || n<0){
-            return false;
-        }
-        while(n>1){
-            if(n%2!=0){
+    public boolean isPowerOfThree(int n) {
+        for (int i=0;i<n;){
+            long t = (long) Math.pow(3, i);
+            
+            if(t==n){
+                return true;
+
+            }
+            else if(t<=n){
+                i++;
+            }
+            else{
                 return false;
             }
-            n/=2;
         }
-        return true;
+        return false;
     }
 }
